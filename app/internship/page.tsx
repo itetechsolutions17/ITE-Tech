@@ -2,17 +2,19 @@ import type { Metadata } from "next";
 import InternshipClient from "./InternshipClient";
 
 export const metadata: Metadata = {
-  title: "Internship Programs",
+  title: "Software Development Internships in Pune | ITE Tech Solutions",
   description:
-    "Join industry-recognized software development internships at ITE Tech Solutions: Web Development, Python/Django, MERN Stack, Databases, Data Analytics, and AI/ML with live client projects and certification.",
+    "Explore software development internship opportunities at ITE Tech Solutions. Gain practical exposure to web development, Python, MERN Stack, databases, data analytics, and AI/ML through guided technical projects.",
   alternates: {
     canonical: "/internship",
   },
   openGraph: {
-    title: "Software Engineering Internships | ITE Tech Solutions",
+    title: "Software Development Internships | ITE Tech Solutions",
     description:
-      "Bridge the gap between academics and software industry with hands-on live project training, mentorship, and certification.",
+      "Build practical technical skills through guided software development projects and internship opportunities at ITE Tech Solutions.",
     url: "https://itetechsolutions.com/internship",
+    siteName: "ITE Tech Solutions",
+    type: "website",
   },
 };
 

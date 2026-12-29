@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import PageWrapper from "../../components/PageWrapper";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FaLinkedin, FaInstagram, FaGithub } from "react-icons/fa";
 import {
   MapPinned,
@@ -24,6 +24,22 @@ const initialFormData = {
   message: "",
 };
 
+const serviceOptions = [
+  "Website & Web Application Development",
+  "Custom Software Development",
+  "Mobile Application Development",
+  "AI & Automation Solutions",
+  "Cloud & IT Infrastructure",
+  "Cybersecurity Solutions",
+  "Hardware & Networking",
+  "IT Support & AMC",
+  "Software Testing & QA",
+  "IT Consulting & Technology Solutions",
+  "Internships & Final-Year Project Guidance",
+  "Enterprise Solutions",
+  "Other",
+];
+
 const inputClass =
   "w-full rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/5 px-5 py-4 text-gray-900 dark:text-white placeholder:text-gray-500 dark:placeholder:text-gray-400 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 focus:outline-none transition-colors duration-300";
 
@@ -35,6 +51,22 @@ export default function ContactClient() {
   const [loading, setLoading] = useState(false);
 
   const honeypotRef = useRef<HTMLInputElement>(null);
+
+  // Automatically select service from URL query parameter.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const requestedService = params.get("service");
+
+    if (
+      requestedService &&
+      serviceOptions.includes(requestedService)
+    ) {
+      setFormData((previous) => ({
+        ...previous,
+        service: requestedService,
+      }));
+    }
+  }, []);
 
   const updateField = (
     field: keyof typeof initialFormData,
@@ -169,7 +201,6 @@ export default function ContactClient() {
 
             {/* Quick Contact Actions */}
             <div className="mt-8 flex flex-col sm:flex-row justify-center gap-3">
-
               <a
                 href="https://wa.me/919607522007"
                 target="_blank"
@@ -186,7 +217,6 @@ export default function ContactClient() {
                 <PhoneCall size={18} />
                 Call Now
               </a>
-
             </div>
           </motion.div>
 
@@ -334,65 +364,11 @@ export default function ContactClient() {
                         Select a Service
                       </option>
 
-                      <option value="Website Development">
-                        Website Development
-                      </option>
-
-                      <option value="Software Development">
-                        Software Development
-                      </option>
-
-                      <option value="Custom Software Development">
-                        Custom Software Development
-                      </option>
-
-                      <option value="Mobile App Development">
-                        Mobile App Development
-                      </option>
-
-                      <option value="Enterprise Solutions">
-                        Enterprise Solutions
-                      </option>
-
-                      <option value="Cloud Solutions">
-                        Cloud & IT Infrastructure
-                      </option>
-
-                      <option value="Cybersecurity">
-                        Cybersecurity
-                      </option>
-
-                      <option value="AI Solutions">
-                        AI & Automation Solutions
-                      </option>
-
-                      <option value="Hardware and Networking">
-                        Hardware & Networking
-                      </option>
-
-                      <option value="IT Support and AMC">
-                        IT Support & AMC
-                      </option>
-
-                      <option value="Software Testing">
-                        Software Testing & QA
-                      </option>
-
-                      <option value="IT Consulting">
-                        IT Consulting
-                      </option>
-
-                      <option value="Internship">
-                        Internship
-                      </option>
-
-                      <option value="Final Year Project">
-                        Final Year Project
-                      </option>
-
-                      <option value="Other">
-                        Other
-                      </option>
+                      {serviceOptions.map((service) => (
+                        <option key={service} value={service}>
+                          {service}
+                        </option>
+                      ))}
                     </select>
                   </div>
 

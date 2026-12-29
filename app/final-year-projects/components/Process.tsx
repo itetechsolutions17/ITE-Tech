@@ -13,120 +13,97 @@ import {
 const steps = [
   {
     title: "Requirement Discussion",
-    desc: "Understand your academic requirements and project expectations.",
+    desc: "Discuss your academic guidelines, project objectives, expected outcomes, and technical requirements.",
     icon: MessageSquare,
   },
   {
-    title: "Topic Selection",
-    desc: "Choose an innovative project based on your branch and domain.",
+    title: "Topic & Technology Selection",
+    desc: "Identify a suitable project topic and select technologies based on your branch, interests, and project scope.",
     icon: Lightbulb,
   },
   {
-    title: "Project Development",
-    desc: "Implementation using modern tools and technologies.",
+    title: "Planning & Implementation",
+    desc: "Plan the project structure and work through development, implementation, and technical problem-solving.",
     icon: Code2,
   },
   {
     title: "Documentation",
-    desc: "Reports, PPT, Synopsis and complete documentation.",
+    desc: "Get guidance with the synopsis, project reports, diagrams, and other required academic documentation.",
     icon: FileText,
   },
   {
-    title: "Demo & Viva",
-    desc: "Project explanation, demo preparation and presentation guidance.",
+    title: "Demo & Viva Preparation",
+    desc: "Understand the project workflow, prepare for demonstrations, and improve your ability to explain the implementation.",
     icon: Presentation,
   },
   {
-    title: "Support",
-    desc: "Continuous technical support even after project delivery.",
+    title: "Review & Technical Guidance",
+    desc: "Discuss project progress, resolve technical queries, and receive guidance within the agreed support scope.",
     icon: LifeBuoy,
   },
 ];
 
 export default function Process() {
   return (
-    <section className="py-24 px-6 md:px-16 bg-gray-100 dark:bg-[#0d1728] transition-colors duration-500">
-
+    <section className="bg-gray-100 px-6 py-24 transition-colors duration-500 dark:bg-[#0d1728] md:px-16">
       <motion.div
-        initial={{ opacity: 0, y: 35 }}
+        initial={{ opacity: 0, y: 25 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        className="max-w-3xl mx-auto text-center"
+        transition={{ duration: 0.5 }}
+        className="mx-auto max-w-3xl text-center"
       >
-
-        <span className="inline-block px-4 py-2 rounded-full border border-cyan-500/20 bg-cyan-500/10 text-cyan-500 text-sm font-medium">
-
-          Simple Workflow
-
+        <span className="inline-block rounded-full border border-cyan-500/20 bg-cyan-500/10 px-4 py-2 text-sm font-medium text-cyan-600 dark:text-cyan-400">
+          Our Workflow
         </span>
 
-        <h2 className="mt-6 text-4xl md:text-5xl font-bold">
-
-          Our Project Development Process
-
+        <h2 className="mt-6 text-4xl font-bold md:text-5xl">
+          How We Work
         </h2>
 
         <p className="mt-6 text-lg leading-8 text-gray-600 dark:text-gray-300">
-
-          A transparent process designed to ensure quality,
-          timely delivery and complete academic support.
-
+          A structured approach to understanding your requirements, planning
+          the project, providing technical guidance, and preparing for academic
+          evaluation.
         </p>
-
       </motion.div>
 
-      <div className="max-w-7xl mx-auto grid md:grid-cols-2 xl:grid-cols-3 gap-8 mt-20">
-
+      <div className="mx-auto mt-20 grid max-w-7xl gap-8 md:grid-cols-2 xl:grid-cols-3">
         {steps.map((step, index) => {
-
           const Icon = step.icon;
 
           return (
-
             <motion.div
               key={step.title}
-              initial={{ opacity: 0, y: 40 }}
+              initial={{ opacity: 0, y: 25 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: index * 0.08 }}
-              whileHover={{
-                y: -8,
-              }}
-              className="relative rounded-3xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/5 backdrop-blur-xl p-8 shadow-lg"
+              transition={{ delay: index * 0.08, duration: 0.4 }}
+              whileHover={{ y: -5 }}
+              className="relative rounded-3xl border border-gray-200 bg-white p-8 shadow-lg dark:border-white/10 dark:bg-white/5"
             >
-
-              <div className="absolute top-6 right-6 text-5xl font-bold text-cyan-500/10">
-
+              <div
+                aria-hidden="true"
+                className="absolute right-6 top-6 text-5xl font-bold text-cyan-500/10"
+              >
                 0{index + 1}
-
               </div>
 
-              <div className="w-16 h-16 rounded-2xl bg-gradient-to-r from-blue-600 to-cyan-500 flex items-center justify-center text-white">
-
+              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-r from-blue-600 to-cyan-500 text-white">
                 <Icon size={30} />
-
               </div>
 
               <h3 className="mt-8 text-2xl font-bold">
-
                 {step.title}
-
               </h3>
 
-              <p className="mt-5 text-gray-600 dark:text-gray-300 leading-8">
-
+              <p className="mt-5 leading-8 text-gray-600 dark:text-gray-300">
                 {step.desc}
-
               </p>
-
             </motion.div>
-
           );
-
         })}
-
       </div>
-
     </section>
   );
 }

@@ -21,56 +21,67 @@ import {
 const services = [
   {
     title: "Website & Web Application Development",
+    slug: "website-development",
     desc: "Responsive business websites, dynamic web applications and scalable digital platforms built around your business requirements.",
     icon: Globe,
   },
   {
     title: "Custom Software Development",
+    slug: "custom-software-development",
     desc: "Tailored software solutions, business management systems and applications designed to simplify operations and improve efficiency.",
     icon: Code2,
   },
   {
     title: "Mobile Application Development",
+    slug: "mobile-app-development",
     desc: "Modern Android and iOS application development with intuitive interfaces and functionality focused on user needs.",
     icon: Smartphone,
   },
   {
     title: "AI & Automation Solutions",
+    slug: "ai-automation",
     desc: "AI-powered applications, intelligent workflows and business process automation to help organizations work more efficiently.",
     icon: BrainCircuit,
   },
   {
     title: "Cloud & IT Infrastructure",
+    slug: "cloud-infrastructure",
     desc: "Cloud deployment, infrastructure setup and IT solutions to support reliable, scalable and accessible business operations.",
     icon: Cloud,
   },
   {
     title: "Cybersecurity Solutions",
+    slug: "cybersecurity",
     desc: "Security-focused IT solutions, system protection and guidance to help businesses strengthen their digital environments.",
     icon: ShieldCheck,
   },
   {
     title: "Hardware & Networking",
+    slug: "hardware-networking",
     desc: "Computer hardware support, networking setup, troubleshooting and infrastructure assistance for business environments.",
     icon: Network,
   },
   {
     title: "IT Support & AMC",
+    slug: "it-support-amc",
     desc: "Technical assistance, system maintenance and ongoing IT support to help keep your business technology operational.",
     icon: Headset,
   },
   {
     title: "Software Testing & QA",
+    slug: "software-testing-qa",
     desc: "Software testing and quality assurance services focused on identifying issues, improving reliability and validating functionality.",
     icon: TestTube2,
   },
   {
     title: "IT Consulting & Technology Solutions",
+    slug: "it-consulting",
     desc: "Technology consulting and practical IT recommendations to help businesses select and implement suitable digital solutions.",
     icon: BriefcaseBusiness,
   },
   {
     title: "Internships & Final-Year Project Guidance",
+    slug: "internships-project-guidance",
     desc: "Practical learning opportunities, project development support and technical guidance for engineering students.",
     icon: GraduationCap,
   },
@@ -86,6 +97,7 @@ export default function ServicesClient() {
           aria-hidden="true"
           className="pointer-events-none absolute -left-40 top-0 h-[450px] w-[450px] rounded-full bg-blue-500/10 blur-[150px]"
         />
+
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -right-40 bottom-0 h-[450px] w-[450px] rounded-full bg-cyan-500/10 blur-[150px]"
@@ -143,7 +155,6 @@ export default function ServicesClient() {
         {/* Services Section */}
         <section className="relative px-6 py-16 md:px-12 lg:px-16">
           <div className="mx-auto max-w-7xl">
-
             <div className="mb-14 text-center">
               <p className="mb-3 text-sm font-bold uppercase tracking-[0.2em] text-cyan-600 dark:text-cyan-400">
                 What We Offer
@@ -165,7 +176,7 @@ export default function ServicesClient() {
 
                 return (
                   <motion.article
-                    key={service.title}
+                    key={service.slug}
                     initial={{ opacity: 0, y: 35 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.15 }}
@@ -202,11 +213,11 @@ export default function ServicesClient() {
                       </p>
 
                       <Link
-                        href="/contact"
-                        aria-label={`Enquire about ${service.title}`}
+                        href={`/services/${service.slug}`}
+                        aria-label={`Learn more about ${service.title}`}
                         className="mt-7 inline-flex w-fit items-center gap-2 font-semibold text-blue-600 transition-all duration-300 hover:gap-3 dark:text-cyan-400"
                       >
-                        Enquire Now
+                        Learn More
                         <ArrowRight size={17} />
                       </Link>
                     </div>
@@ -245,7 +256,6 @@ export default function ServicesClient() {
             </Link>
           </motion.div>
         </section>
-
       </main>
     </PageWrapper>
   );

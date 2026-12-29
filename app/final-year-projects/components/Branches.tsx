@@ -6,7 +6,6 @@ import {
   MonitorSmartphone,
   Cpu,
   Cog,
-  ArrowRight,
 } from "lucide-react";
 
 const branches = [
@@ -14,116 +13,100 @@ const branches = [
     title: "Computer Engineering",
     icon: Laptop,
     description:
-      "AI, ML, Web Development, Software Engineering, Cloud Computing and Data Science projects.",
+      "Project guidance across Artificial Intelligence, Machine Learning, Web Development, Software Engineering, Cloud Computing, and Data Science.",
+    technologies: ["AI & ML", "Web Development", "Cloud Computing"],
   },
   {
     title: "Information Technology",
     icon: MonitorSmartphone,
     description:
-      "Modern web applications, mobile apps, cybersecurity and enterprise software projects.",
+      "Explore software applications, mobile technologies, cybersecurity concepts, database systems, and enterprise solutions.",
+    technologies: ["Web & Mobile Apps", "Cybersecurity", "Databases"],
   },
   {
     title: "Electronics & Computer",
     icon: Cpu,
     description:
-      "Embedded Systems, IoT, Robotics and hardware-software integration projects.",
+      "Technical project concepts involving embedded systems, IoT applications, robotics, and hardware-software integration.",
+    technologies: ["Embedded Systems", "IoT", "Robotics"],
   },
   {
     title: "Mechanical Engineering",
     icon: Cog,
     description:
-      "Design Analysis, Automation, CAD based concepts and innovative mechanical projects.",
+      "Explore engineering project concepts involving CAD design, automation, design analysis, and mechanical systems.",
+    technologies: ["CAD Concepts", "Automation", "Design Analysis"],
   },
 ];
 
 export default function Branches() {
   return (
-    <section className="relative px-6 md:px-16 py-24">
-
+    <section className="relative px-6 py-24 md:px-16">
       <motion.div
-        initial={{ opacity: 0, y: 35 }}
+        initial={{ opacity: 0, y: 25 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.6 }}
-        className="text-center max-w-3xl mx-auto"
+        className="mx-auto max-w-3xl text-center"
       >
-
-        <span className="inline-block px-4 py-2 rounded-full border border-cyan-500/20 bg-cyan-500/10 text-cyan-500 text-sm font-medium">
-
+        <span className="inline-block rounded-full border border-cyan-500/20 bg-cyan-500/10 px-4 py-2 text-sm font-medium text-cyan-600 dark:text-cyan-400">
           Engineering Branches
-
         </span>
 
-        <h2 className="mt-6 text-4xl md:text-5xl font-bold">
-
-          Branches We Support
-
+        <h2 className="mt-6 text-4xl font-bold text-gray-900 dark:text-white md:text-5xl">
+          Project Domains Across Engineering
         </h2>
 
         <p className="mt-6 text-lg leading-8 text-gray-600 dark:text-gray-300">
-
-          We provide complete engineering project development,
-          implementation guidance and technical support across
-          multiple engineering disciplines.
-
+          Explore technology-focused project areas across different
+          engineering disciplines. Available guidance and implementation
+          support depend on the project scope and technical requirements.
         </p>
-
       </motion.div>
 
-      <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-8 mt-20">
-
+      <div className="mt-16 grid gap-8 md:grid-cols-2 xl:grid-cols-4">
         {branches.map((branch, index) => {
-
           const Icon = branch.icon;
 
           return (
-
             <motion.div
               key={branch.title}
-              initial={{ opacity: 0, y: 40 }}
+              initial={{ opacity: 0, y: 25 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-              whileHover={{
-                y: -8,
+              transition={{
+                duration: 0.5,
+                delay: index * 0.08,
               }}
-              className="group rounded-3xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/5 backdrop-blur-xl p-8 shadow-lg transition-all duration-300 hover:border-cyan-500/40"
+              whileHover={{ y: -6 }}
+              className="group rounded-3xl border border-gray-200 bg-white p-8 shadow-lg transition-all duration-300 hover:border-cyan-500/40 dark:border-white/10 dark:bg-white/5"
             >
-
-              <div className="w-16 h-16 rounded-2xl bg-gradient-to-r from-blue-600 to-cyan-500 flex items-center justify-center text-white shadow-lg">
-
+              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-lg">
                 <Icon size={30} />
-
               </div>
 
-              <h3 className="mt-8 text-2xl font-bold">
-
+              <h3 className="mt-7 text-2xl font-bold text-gray-900 dark:text-white">
                 {branch.title}
-
               </h3>
 
-              <p className="mt-5 text-gray-600 dark:text-gray-300 leading-8">
-
+              <p className="mt-5 leading-8 text-gray-600 dark:text-gray-300">
                 {branch.description}
-
               </p>
 
-              <div className="mt-8 flex items-center gap-2 text-cyan-500 font-medium group-hover:gap-3 transition-all">
-
-                Learn More
-
-                <ArrowRight size={18} />
-
+              <div className="mt-7 flex flex-wrap gap-2">
+                {branch.technologies.map((technology) => (
+                  <span
+                    key={technology}
+                    className="rounded-full border border-cyan-500/20 bg-cyan-500/10 px-3 py-1.5 text-xs font-medium text-cyan-700 dark:text-cyan-300"
+                  >
+                    {technology}
+                  </span>
+                ))}
               </div>
-
             </motion.div>
-
           );
-
         })}
-
       </div>
-
     </section>
   );
 }

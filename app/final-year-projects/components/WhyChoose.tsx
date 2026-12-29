@@ -12,125 +12,99 @@ import {
 
 const features = [
   {
-    title: "Latest Technologies",
+    title: "Modern Technology Domains",
     description:
-      "Projects based on AI, Machine Learning, Cloud Computing, IoT and other modern technologies.",
+      "Explore project opportunities across AI, Machine Learning, Web Development, Cloud Computing, IoT, and other technology domains.",
     icon: Brain,
   },
   {
-    title: "Quality Documentation",
+    title: "Documentation Guidance",
     description:
-      "Professional reports, SRS, UML diagrams, synopsis and presentation materials.",
+      "Get assistance with project reports, synopsis, SRS, UML diagrams, and presentation preparation based on academic requirements.",
     icon: BadgeCheck,
   },
   {
-    title: "Experienced Mentors",
+    title: "Practical Technical Guidance",
     description:
-      "Learn from experienced developers with practical implementation guidance.",
+      "Understand project architecture, development concepts, implementation approaches, and technical workflows.",
     icon: Users,
   },
   {
-    title: "On-Time Delivery",
+    title: "Structured Project Planning",
     description:
-      "Structured planning and timely project completion without compromising quality.",
+      "Work through defined project stages with requirement discussions, planning, implementation, and progress reviews.",
     icon: Clock3,
   },
   {
-    title: "Reliable Technical Support",
+    title: "Technical Assistance",
     description:
-      "Online assistance through Google Meet, Zoom, AnyDesk and WhatsApp.",
+      "Discuss project-related questions and troubleshooting through mutually agreed online communication channels.",
     icon: Headset,
   },
   {
-    title: "Professional Approach",
+    title: "Learning-Focused Approach",
     description:
-      "Industry-oriented implementation with focus on learning and academic excellence.",
+      "Build a better understanding of project concepts, technologies, implementation, and academic presentation.",
     icon: ShieldCheck,
   },
 ];
 
 export default function WhyChoose() {
   return (
-    <section className="relative py-24 px-6 md:px-16">
-
+    <section className="relative px-6 py-24 md:px-16">
       <motion.div
-        initial={{ opacity: 0, y: 35 }}
+        initial={{ opacity: 0, y: 25 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        className="max-w-3xl mx-auto text-center"
+        transition={{ duration: 0.5 }}
+        className="mx-auto max-w-3xl text-center"
       >
-
-        <span className="inline-block px-4 py-2 rounded-full border border-cyan-500/20 bg-cyan-500/10 text-cyan-500 text-sm font-medium">
-
-          Why Choose Us
-
+        <span className="inline-block rounded-full border border-cyan-500/20 bg-cyan-500/10 px-4 py-2 text-sm font-medium text-cyan-600 dark:text-cyan-400">
+          Why Choose ITE
         </span>
 
-        <h2 className="mt-6 text-4xl md:text-5xl font-bold">
-
-          Why Students Choose
+        <h2 className="mt-6 text-4xl font-bold md:text-5xl">
+          Why Consider
           <br />
-          ITE Tech Solutions
-
+          ITE Tech Solutions?
         </h2>
 
         <p className="mt-6 text-lg leading-8 text-gray-600 dark:text-gray-300">
-
-          We combine technical expertise, industry experience and
-          academic guidance to help students successfully complete
-          innovative engineering projects.
-
+          We focus on practical technical guidance, structured project
+          planning, and helping engineering students understand the
+          technologies and concepts behind their projects.
         </p>
-
       </motion.div>
 
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mt-20 max-w-7xl mx-auto">
-
+      <div className="mx-auto mt-20 grid max-w-7xl gap-8 md:grid-cols-2 lg:grid-cols-3">
         {features.map((feature, index) => {
-
           const Icon = feature.icon;
 
           return (
-
             <motion.div
               key={feature.title}
-              initial={{ opacity: 0, y: 40 }}
+              initial={{ opacity: 0, y: 25 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: index * 0.08 }}
-              whileHover={{
-                y: -8,
-                scale: 1.02,
-              }}
-              className="group rounded-3xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/5 backdrop-blur-xl p-8 shadow-lg transition-all duration-300 hover:border-cyan-500/40"
+              transition={{ delay: index * 0.08, duration: 0.4 }}
+              whileHover={{ y: -5 }}
+              className="group rounded-3xl border border-gray-200 bg-white p-8 shadow-lg transition-all duration-300 hover:border-cyan-500/40 dark:border-white/10 dark:bg-white/5"
             >
-
-              <div className="w-16 h-16 rounded-2xl bg-gradient-to-r from-blue-600 to-cyan-500 flex items-center justify-center text-white">
-
+              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-r from-blue-600 to-cyan-500 text-white">
                 <Icon size={30} />
-
               </div>
 
               <h3 className="mt-8 text-2xl font-bold">
-
                 {feature.title}
-
               </h3>
 
-              <p className="mt-5 text-gray-600 dark:text-gray-300 leading-8">
-
+              <p className="mt-5 leading-8 text-gray-600 dark:text-gray-300">
                 {feature.description}
-
               </p>
-
             </motion.div>
-
           );
-
         })}
-
       </div>
-
     </section>
   );
 }
