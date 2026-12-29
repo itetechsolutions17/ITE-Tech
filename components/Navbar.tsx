@@ -5,6 +5,8 @@ import { useTheme } from "next-themes";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { motion } from "framer-motion";
+import { Phone, Mail } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 
 function useMounted() {
@@ -15,7 +17,35 @@ function useMounted() {
   );
 }
 
-export default function Navbar() {
+const navContainer = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.09,
+      delayChildren: 0.1,
+    },
+  },
+};
+
+const navItem = {
+  hidden: { opacity: 0, y: -12 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.4,
+      ease: "easeOut" as const,
+    },
+  },
+};
+
+interface NavbarProps {
+  isIntroComplete?: boolean;
+}
+
+export default function Navbar({
+  isIntroComplete = true,
+}: NavbarProps) {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
 
@@ -34,10 +64,40 @@ export default function Navbar() {
   ];
 
   return (
-    <header className="fixed top-0 left-0 z-50 w-full border-b border-gray-200 dark:border-white/10 bg-white/80 dark:bg-[#081120]/80 backdrop-blur-xl transition-colors duration-500">
+    <header className="fixed top-0 left-0 z-50 w-full border-b border-gray-200 dark:border-white/10 bg-white/95 dark:bg-[#081120]/95 backdrop-blur-xl transition-colors duration-300">
+
+      {/* Desktop Contact Bar */}
+      <div className="hidden lg:block border-b border-gray-200 dark:border-white/10">
+        <div className="max-w-7xl mx-auto px-6 lg:px-16 py-2 flex justify-end items-center gap-7 text-xs text-gray-600 dark:text-gray-300">
+
+          <a
+            href="tel:+919607522007"
+            className="flex items-center gap-2 hover:text-cyan-500 transition"
+          >
+            <Phone size={14} />
+            +91 96075 22007
+          </a>
+
+          <a
+            href="mailto:itetechsolutions17@gmail.com"
+            className="flex items-center gap-2 hover:text-cyan-500 transition"
+          >
+            <Mail size={14} />
+            itetechsolutions17@gmail.com
+          </a>
+
+        </div>
+      </div>
+
+      {/* Main Navbar */}
       <div className="max-w-7xl mx-auto flex justify-between items-center px-6 lg:px-16 py-4">
+
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-3">
+        <Link
+          id="navbar-logo-target"
+          href="/"
+          className="flex items-center gap-3"
+        >
           {mounted ? (
             <Image
               src={
@@ -54,36 +114,52 @@ export default function Navbar() {
           ) : (
             <div className="w-[45px] h-[45px]" />
           )}
-          <span className="text-l lg:text-2xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
+
+          <span className="text-lg lg:text-2xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
             Tech Solutions
           </span>
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden lg:flex gap-5 xl:gap-6 text-sm font-medium">
+        <motion.nav
+          className="hidden lg:flex gap-5 xl:gap-6 text-sm font-medium"
+          variants={navContainer}
+          initial="hidden"
+          animate={isIntroComplete ? "visible" : "hidden"}
+        >
           {navItems.map((item) => (
-            <Link
-              key={item.path}
-              href={item.path}
-              className={`group relative transition ${pathname === item.path
-                ? "text-blue-400"
-                : "text-gray-700 dark:text-gray-300 hover:text-blue-400"
-                }`}
-            >
-              {item.name}
-
-              <span
-                className={`absolute left-0 -bottom-1 h-[2px] bg-blue-400 transition-all duration-300 ${pathname === item.path
-                  ? "w-full"
-                  : "w-0 group-hover:w-full"
+            <motion.div key={item.path} variants={navItem}>
+              <Link
+                href={item.path}
+                className={`group relative transition ${pathname === item.path
+                    ? "text-blue-400"
+                    : "text-gray-700 dark:text-gray-300 hover:text-blue-400"
                   }`}
-              />
-            </Link>
-          ))}
-        </nav>
+              >
+                {item.name}
 
-        {/* Desktop Button */}
-        <div className="hidden lg:flex items-center gap-4">
+                <span
+                  className={`absolute left-0 -bottom-1 h-[2px] bg-blue-400 transition-all duration-300 ${pathname === item.path
+                      ? "w-full"
+                      : "w-0 group-hover:w-full"
+                    }`}
+                />
+              </Link>
+            </motion.div>
+          ))}
+        </motion.nav>
+
+        {/* Desktop Actions */}
+        <motion.div
+          className="hidden lg:flex items-center gap-4"
+          initial={{ opacity: 0, y: -10 }}
+          animate={
+            isIntroComplete
+              ? { opacity: 1, y: 0 }
+              : { opacity: 0, y: -10 }
+          }
+          transition={{ duration: 0.5, delay: 0.2 }}
+        >
           <ThemeToggle />
 
           <Link
@@ -92,15 +168,16 @@ export default function Navbar() {
           >
             Book Consultation
           </Link>
-        </div>
+        </motion.div>
 
-        {/* Mobile Menu Button */}
+        {/* Mobile Actions */}
         <div className="lg:hidden flex items-center gap-3">
           <ThemeToggle />
 
           <button
             className="text-gray-900 dark:text-white text-2xl p-1 focus:outline-none"
             aria-label="Toggle navigation menu"
+            aria-expanded={isOpen}
             onClick={() => setIsOpen(!isOpen)}
           >
             {isOpen ? "✕" : "☰"}
@@ -108,18 +185,19 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Menu Drawer */}
+      {/* Mobile Menu */}
       {isOpen && (
-        <div className="lg:hidden bg-white/95 dark:bg-[#081120]/95 backdrop-blur-xl border-t border-gray-200 dark:border-white/10 shadow-lg">
+        <div className="lg:hidden bg-white dark:bg-[#081120] border-t border-gray-200 dark:border-white/10 shadow-lg">
           <div className="flex flex-col px-6 py-4 space-y-4">
+
             {navItems.map((item) => (
               <Link
                 key={item.path}
                 href={item.path}
                 onClick={() => setIsOpen(false)}
                 className={`font-medium ${pathname === item.path
-                  ? "text-blue-400"
-                  : "text-gray-700 dark:text-gray-300 hover:text-blue-400"
+                    ? "text-blue-400"
+                    : "text-gray-700 dark:text-gray-300 hover:text-blue-400"
                   }`}
               >
                 {item.name}
@@ -133,6 +211,27 @@ export default function Navbar() {
             >
               Book Consultation
             </Link>
+
+            {/* Mobile Contact Details */}
+            <div className="border-t border-gray-200 dark:border-white/10 pt-4 space-y-4">
+
+              <a
+                href="tel:+919607522007"
+                className="flex items-center gap-3 text-sm text-gray-700 dark:text-gray-300"
+              >
+                <Phone size={17} className="text-cyan-500" />
+                +91 96075 22007
+              </a>
+
+              <a
+                href="mailto:itetechsolutions17@gmail.com"
+                className="flex items-center gap-3 text-sm text-gray-700 dark:text-gray-300 break-all"
+              >
+                <Mail size={17} className="shrink-0 text-cyan-500" />
+                itetechsolutions17@gmail.com
+              </a>
+
+            </div>
           </div>
         </div>
       )}

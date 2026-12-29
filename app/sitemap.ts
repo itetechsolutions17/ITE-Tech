@@ -1,75 +1,69 @@
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://itetechsolutions.com";
-  const now = new Date();
 
-  return [
+  const pages = [
     {
-      url: baseUrl,
-      lastModified: now,
-      changeFrequency: "weekly",
+      path: "",
       priority: 1.0,
+      changeFrequency: "weekly" as const,
     },
     {
-      url: `${baseUrl}/services`,
-      lastModified: now,
-      changeFrequency: "monthly",
+      path: "/services",
       priority: 0.9,
+      changeFrequency: "monthly" as const,
     },
     {
-      url: `${baseUrl}/final-year-projects`,
-      lastModified: now,
-      changeFrequency: "monthly",
+      path: "/final-year-projects",
       priority: 0.9,
+      changeFrequency: "monthly" as const,
     },
     {
-      url: `${baseUrl}/portfolio`,
-      lastModified: now,
-      changeFrequency: "monthly",
+      path: "/portfolio",
       priority: 0.8,
+      changeFrequency: "monthly" as const,
     },
     {
-      url: `${baseUrl}/technologies`,
-      lastModified: now,
-      changeFrequency: "monthly",
+      path: "/technologies",
+      priority: 0.7,
+      changeFrequency: "monthly" as const,
+    },
+    {
+      path: "/about",
       priority: 0.8,
+      changeFrequency: "monthly" as const,
     },
     {
-      url: `${baseUrl}/about`,
-      lastModified: now,
-      changeFrequency: "monthly",
+      path: "/internship",
       priority: 0.8,
+      changeFrequency: "monthly" as const,
     },
     {
-      url: `${baseUrl}/internship`,
-      lastModified: now,
-      changeFrequency: "monthly",
+      path: "/contact",
       priority: 0.8,
+      changeFrequency: "monthly" as const,
     },
     {
-      url: `${baseUrl}/contact`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/privacy-policy`,
-      lastModified: now,
-      changeFrequency: "yearly",
+      path: "/privacy-policy",
       priority: 0.3,
+      changeFrequency: "yearly" as const,
     },
     {
-      url: `${baseUrl}/terms-and-conditions`,
-      lastModified: now,
-      changeFrequency: "yearly",
+      path: "/terms-and-conditions",
       priority: 0.3,
+      changeFrequency: "yearly" as const,
     },
     {
-      url: `${baseUrl}/disclaimer`,
-      lastModified: now,
-      changeFrequency: "yearly",
+      path: "/disclaimer",
       priority: 0.3,
+      changeFrequency: "yearly" as const,
     },
   ];
-}
+
+  return pages.map((page) => ({
+    url: `${baseUrl}${page.path}`,
+    changeFrequency: page.changeFrequency,
+    priority: page.priority,
+  }));
+}

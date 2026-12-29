@@ -2,12 +2,9 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-import Navbar from "../components/Navbar";
-import Footer from "../components/Footer";
-import WhatsAppButton from "../components/WhatsAppButton";
+import SiteShell from "@/components/SiteShell";
 import { ThemeProvider } from "next-themes";
 import { Toaster } from "react-hot-toast";
-import WebsiteProtection from "../components/security/WebsiteProtection";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -23,53 +20,93 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://itetechsolutions.com"),
 
   title: {
-    default: "ITE Tech Solutions | Digital Solutions & Software Development",
+    default:
+      "ITE Tech Solutions | Website, Software & IT Services in Pune",
     template: "%s | ITE Tech Solutions",
   },
 
   description:
-    "ITE Tech Solutions builds modern websites, custom software, mobile applications, AI solutions, cloud systems and cybersecurity solutions.",
+    "ITE Tech Solutions provides website development, custom software, mobile applications, AI automation, cloud infrastructure, cybersecurity and IT support services in Pune and PCMC.",
+
+  applicationName: "ITE Tech Solutions",
 
   keywords: [
     "ITE Tech Solutions",
-    "Digital Solutions",
+    "Innovative Tech Engineers",
     "Website Development Pune",
+    "Website Development PCMC",
     "Software Development Pune",
+    "Custom Software Development",
     "Mobile App Development Pune",
-    "SEO Services",
-    "Online Ordering System Development",
-    "AI Solutions",
-    "Cloud Solutions",
-    "Cybersecurity Services",
-    "Software Maintenance and Support",
+    "AI Automation Solutions",
+    "Cloud Infrastructure Services",
+    "Cybersecurity Services Pune",
+    "Hardware and Networking",
+    "IT Support and AMC",
+    "Software Testing and QA",
     "IT Consulting Pune",
+    "Final Year Engineering Projects",
+    "Engineering Project Development",
+    "Business Website Development",
   ],
 
+  authors: [
+    {
+      name: "ITE Tech Solutions",
+      url: "https://itetechsolutions.com",
+    },
+  ],
+
+  creator: "ITE Tech Solutions",
+  publisher: "ITE Tech Solutions",
+
+  alternates: {
+    canonical: "https://itetechsolutions.com",
+  },
+
   openGraph: {
-    title: "ITE Tech Solutions",
+    title: "ITE Tech Solutions | Digital & IT Solutions",
     description:
-      "Building modern websites, software, mobile applications and digital solutions for businesses and organizations.",
+      "Building modern websites, custom software, mobile applications and innovative IT solutions for businesses and organizations.",
     url: "https://itetechsolutions.com",
     siteName: "ITE Tech Solutions",
-    locale: "en_US",
+    locale: "en_IN",
     type: "website",
+
     images: [
       {
-        url: "/projects/logo.ico",
-        width: 1200,
-        height: 630,
-        alt: "ITE Tech Solutions Logo",
+        url: "/projects/logo-light.png",
+        width: 512,
+        height: 512,
+        alt: "ITE Tech Solutions - Innovative Tech Engineers",
       },
     ],
+  },
+
+  twitter: {
+    card: "summary",
+    title: "ITE Tech Solutions | Digital & IT Solutions",
+    description:
+      "Website development, software solutions, AI automation, cybersecurity and IT services by ITE Tech Solutions.",
+    images: ["/projects/logo-light.png"],
   },
 
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
 
   icons: {
     icon: "/projects/logo.ico",
+    shortcut: "/projects/logo.ico",
+    apple: "/projects/logo-light.png",
   },
 };
 
@@ -91,17 +128,7 @@ export default function RootLayout({
           enableSystem={false}
           disableTransitionOnChange
         >
-          <WebsiteProtection />
-
-          <Navbar />
-
-          <main className="pt-24">
-            {children}
-          </main>
-
-          <Footer />
-
-          <WhatsAppButton />
+          <SiteShell>{children}</SiteShell>
 
           <Toaster
             position="top-right"

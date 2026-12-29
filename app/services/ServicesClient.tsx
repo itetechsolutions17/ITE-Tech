@@ -8,169 +8,244 @@ import {
   Globe,
   BrainCircuit,
   Smartphone,
-  Building2,
   Cloud,
-  Palette,
+  ShieldCheck,
+  Network,
+  Headset,
+  TestTube2,
+  BriefcaseBusiness,
   GraduationCap,
-  LaptopMinimal,
+  ArrowRight,
 } from "lucide-react";
 
-export default function ServicesClient() {
-  const services = [
-    {
-      title: "Website Development",
-      desc: "Responsive and scalable websites using modern frameworks.",
-      icon: Globe,
-    },
-    {
-      title: "Custom Software Development",
-      desc: "End-to-end web and enterprise software built with scalable architecture and modern technologies.",
-      icon: LaptopMinimal,
-    },
-    {
-      title: "Web & Mobile Applications",
-      desc: "High-performance web platforms and Android/iOS applications with modern UI.",
-      icon: Smartphone,
-    },
-    {
-      title: "AI/ML Solutions",
-      desc: "Smart systems using AI and machine learning.",
-      icon: BrainCircuit,
-    },
-    {
-      title: "Enterprise Solutions",
-      desc: "ERP, CRM and automation systems to improve workflow efficiency.",
-      icon: Building2,
-    },
-    {
-      title: "Cloud & DevOps",
-      desc: "Cloud infrastructure, Docker, CI/CD pipelines and scalable deployment.",
-      icon: Cloud,
-    },
-    {
-      title: "UI/UX & Product Design",
-      desc: "User-centric interface design with modern and engaging experiences.",
-      icon: Palette,
-    },
-    {
-      title: "Software Solutions",
-      desc: "Custom enterprise software and automation tools.",
-      icon: Code2,
-    },
-    {
-      title: "Industry Internship Programs",
-      desc: "Live project-based internships aligned with industry standards.",
-      icon: GraduationCap,
-    },
-  ];
+const services = [
+  {
+    title: "Website & Web Application Development",
+    desc: "Responsive business websites, dynamic web applications and scalable digital platforms built around your business requirements.",
+    icon: Globe,
+  },
+  {
+    title: "Custom Software Development",
+    desc: "Tailored software solutions, business management systems and applications designed to simplify operations and improve efficiency.",
+    icon: Code2,
+  },
+  {
+    title: "Mobile Application Development",
+    desc: "Modern Android and iOS application development with intuitive interfaces and functionality focused on user needs.",
+    icon: Smartphone,
+  },
+  {
+    title: "AI & Automation Solutions",
+    desc: "AI-powered applications, intelligent workflows and business process automation to help organizations work more efficiently.",
+    icon: BrainCircuit,
+  },
+  {
+    title: "Cloud & IT Infrastructure",
+    desc: "Cloud deployment, infrastructure setup and IT solutions to support reliable, scalable and accessible business operations.",
+    icon: Cloud,
+  },
+  {
+    title: "Cybersecurity Solutions",
+    desc: "Security-focused IT solutions, system protection and guidance to help businesses strengthen their digital environments.",
+    icon: ShieldCheck,
+  },
+  {
+    title: "Hardware & Networking",
+    desc: "Computer hardware support, networking setup, troubleshooting and infrastructure assistance for business environments.",
+    icon: Network,
+  },
+  {
+    title: "IT Support & AMC",
+    desc: "Technical assistance, system maintenance and ongoing IT support to help keep your business technology operational.",
+    icon: Headset,
+  },
+  {
+    title: "Software Testing & QA",
+    desc: "Software testing and quality assurance services focused on identifying issues, improving reliability and validating functionality.",
+    icon: TestTube2,
+  },
+  {
+    title: "IT Consulting & Technology Solutions",
+    desc: "Technology consulting and practical IT recommendations to help businesses select and implement suitable digital solutions.",
+    icon: BriefcaseBusiness,
+  },
+  {
+    title: "Internships & Final-Year Project Guidance",
+    desc: "Practical learning opportunities, project development support and technical guidance for engineering students.",
+    icon: GraduationCap,
+  },
+];
 
+export default function ServicesClient() {
   return (
     <PageWrapper>
-      <main className="relative overflow-hidden bg-white dark:bg-[#0b1120] text-gray-900 dark:text-white transition-colors duration-500 min-h-screen">
-        {/* Background Glow */}
-        <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-blue-500/10 blur-[180px] rounded-full" />
-        <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-cyan-500/10 blur-[180px] rounded-full" />
+      <main className="relative min-h-screen overflow-hidden bg-white text-gray-900 transition-colors duration-500 dark:bg-[#0b1120] dark:text-white">
 
-        {/* HERO */}
-        <section className="relative text-center py-28 px-6">
+        {/* Background Effects */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -left-40 top-0 h-[450px] w-[450px] rounded-full bg-blue-500/10 blur-[150px]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-40 bottom-0 h-[450px] w-[450px] rounded-full bg-cyan-500/10 blur-[150px]"
+        />
+
+        {/* Hero Section */}
+        <section className="relative px-6 pb-16 pt-24 text-center md:pb-20 md:pt-32">
           <motion.div
-            initial={{ opacity: 0, y: 40 }}
+            initial={{ opacity: 0, y: 35 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            className="mx-auto max-w-5xl"
           >
-            <div className="inline-block mb-8 px-5 py-2 rounded-full bg-blue-500/10 border border-blue-400/20 text-blue-300">
-              Trusted IT Partner for Startups, Businesses & Institutions
+            <div className="mb-7 inline-flex rounded-full border border-blue-500/20 bg-blue-500/10 px-5 py-2 text-sm font-semibold text-blue-700 dark:text-cyan-300">
+              Technology Solutions for Businesses & Institutions
             </div>
 
-            <h1 className="text-5xl md:text-7xl font-extrabold leading-tight text-gray-900 dark:text-white">
-              Transforming Ideas Into
-              <br />
+            <h1 className="text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl md:text-7xl">
+              Our{" "}
               <span className="bg-gradient-to-r from-blue-600 to-cyan-500 bg-clip-text text-transparent">
-                Powerful Digital Solutions
+                Services
+              </span>
+              <br />
+              <span className="text-gray-900 dark:text-white">
+                Technology That Moves You Forward
               </span>
             </h1>
 
-            <p className="max-w-4xl mx-auto mt-8 text-gray-600 dark:text-gray-300 text-lg leading-9">
-              We design, develop and deliver modern software solutions, enterprise applications, websites and AI-powered products that help businesses grow.
+            <p className="mx-auto mt-7 max-w-3xl text-base leading-8 text-gray-600 dark:text-gray-300 md:text-lg">
+              At ITE Tech Solutions, we provide software development, IT
+              infrastructure, cybersecurity, AI automation and technology
+              consulting services to help businesses build, improve and manage
+              their digital operations.
             </p>
+
+            <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
+              <Link
+                href="/contact"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-blue-600 px-7 py-3.5 font-semibold text-white shadow-lg shadow-blue-600/20 transition-all duration-300 hover:-translate-y-1 hover:bg-blue-700"
+              >
+                Discuss Your Project
+                <ArrowRight size={18} />
+              </Link>
+
+              <Link
+                href="/about"
+                className="inline-flex items-center justify-center rounded-full border border-gray-300 px-7 py-3.5 font-semibold text-gray-800 transition-all duration-300 hover:border-blue-500 hover:text-blue-600 dark:border-white/20 dark:text-gray-200 dark:hover:border-cyan-400 dark:hover:text-cyan-300"
+              >
+                About ITE
+              </Link>
+            </div>
           </motion.div>
         </section>
 
-        {/* SERVICES GRID */}
-        <section className="px-6 md:px-16 py-16">
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {services.map((service, i) => {
-              const Icon = service.icon;
+        {/* Services Section */}
+        <section className="relative px-6 py-16 md:px-12 lg:px-16">
+          <div className="mx-auto max-w-7xl">
 
-              return (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, y: 60 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.1 }}
-                  whileHover={{
-                    y: -10,
-                    scale: 1.02,
-                    transition: {
-                      duration: 0.3,
-                    },
-                  }}
-                  className="group relative rounded-3xl border border-gray-200 dark:border-white/10 dark:border-slate-700 bg-white dark:bg-slate-900 p-8 shadow-lg hover:shadow-[0_0_35px_rgba(6,182,212,0.18)] transition-all duration-500"
-                >
-                  <div className="absolute inset-0 opacity-0 group-hover:opacity-100 bg-gradient-to-br from-blue-500/10 to-cyan-500/10 transition duration-500" />
-
-                  <div className="relative">
-                    <div className="w-16 h-16 rounded-2xl bg-cyan-500/10 flex items-center justify-center mb-6 group-hover:scale-110 transition">
-                      <Icon size={32} className="text-cyan-500" />
-                    </div>
-
-                    <h2 className="text-2xl font-bold text-cyan-500 mb-4">
-                      {service.title}
-                    </h2>
-
-                    <p className="text-gray-600 dark:text-gray-300 leading-8">
-                      {service.desc}
-                    </p>
-
-                    <Link
-                      href="/contact"
-                      className="inline-flex items-center gap-2 mt-6 text-cyan-500 font-semibold hover:translate-x-1 transition-all"
-                    >
-                      Learn More →
-                    </Link>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
-        </section>
-
-        {/* CTA */}
-        <section className="py-28 px-6">
-          <div className="max-w-6xl mx-auto rounded-3xl bg-gradient-to-r from-blue-600 to-cyan-500 px-8 py-16 md:px-16 text-center">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-            >
-              <h2 className="text-4xl md:text-5xl font-bold text-white">
-                Ready to Build Your Next Digital Product?
-              </h2>
-
-              <p className="mt-6 max-w-4xl mx-auto text-lg leading-8 text-blue-100">
-                Whether you&apos;re a startup, business, or educational institution, our team is ready to transform your ideas into secure, scalable and future-ready digital solutions.
+            <div className="mb-14 text-center">
+              <p className="mb-3 text-sm font-bold uppercase tracking-[0.2em] text-cyan-600 dark:text-cyan-400">
+                What We Offer
               </p>
 
-              <Link
-                href="/contact"
-                className="inline-flex items-center mt-10 rounded-full bg-white px-8 py-4 font-semibold text-blue-700 hover:scale-105 transition"
-              >
-                Book Free Consultation
-              </Link>
-            </motion.div>
+              <h2 className="text-3xl font-bold text-gray-900 dark:text-white md:text-4xl">
+                Our Technology Services
+              </h2>
+
+              <p className="mx-auto mt-4 max-w-2xl leading-7 text-gray-600 dark:text-gray-400">
+                Explore our range of technology services designed to address
+                different business and technical requirements.
+              </p>
+            </div>
+
+            <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+              {services.map((service, index) => {
+                const Icon = service.icon;
+
+                return (
+                  <motion.article
+                    key={service.title}
+                    initial={{ opacity: 0, y: 35 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.15 }}
+                    transition={{
+                      duration: 0.5,
+                      delay: (index % 3) * 0.08,
+                    }}
+                    whileHover={{
+                      y: -7,
+                      transition: { duration: 0.25 },
+                    }}
+                    className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-gray-200 bg-white p-7 shadow-sm transition-all duration-300 hover:border-cyan-500/40 hover:shadow-xl hover:shadow-cyan-500/10 dark:border-white/10 dark:bg-slate-900 md:p-8"
+                  >
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-br from-blue-500/[0.04] to-cyan-500/[0.07] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                    />
+
+                    <div className="relative flex h-full flex-col">
+                      <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-cyan-500/10 transition-transform duration-300 group-hover:scale-110">
+                        <Icon
+                          size={28}
+                          strokeWidth={1.8}
+                          className="text-cyan-600 dark:text-cyan-400"
+                        />
+                      </div>
+
+                      <h3 className="mb-4 text-xl font-bold leading-snug text-gray-900 dark:text-white">
+                        {service.title}
+                      </h3>
+
+                      <p className="flex-grow text-sm leading-7 text-gray-600 dark:text-gray-300 md:text-base">
+                        {service.desc}
+                      </p>
+
+                      <Link
+                        href="/contact"
+                        aria-label={`Enquire about ${service.title}`}
+                        className="mt-7 inline-flex w-fit items-center gap-2 font-semibold text-blue-600 transition-all duration-300 hover:gap-3 dark:text-cyan-400"
+                      >
+                        Enquire Now
+                        <ArrowRight size={17} />
+                      </Link>
+                    </div>
+                  </motion.article>
+                );
+              })}
+            </div>
           </div>
         </section>
+
+        {/* CTA Section */}
+        <section className="relative px-6 py-20 md:py-28">
+          <motion.div
+            initial={{ opacity: 0, y: 25 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+            className="mx-auto max-w-6xl overflow-hidden rounded-3xl bg-gradient-to-r from-blue-700 via-blue-600 to-cyan-500 px-7 py-16 text-center shadow-2xl shadow-blue-900/10 md:px-16 md:py-20"
+          >
+            <h2 className="text-3xl font-extrabold leading-tight text-white md:text-5xl">
+              Have a Project in Mind?
+            </h2>
+
+            <p className="mx-auto mt-6 max-w-3xl text-base leading-8 text-blue-50 md:text-lg">
+              Let&apos;s discuss your requirements and explore how ITE Tech
+              Solutions can help you with the right technology and development
+              approach.
+            </p>
+
+            <Link
+              href="/contact"
+              className="mt-9 inline-flex items-center justify-center gap-2 rounded-full bg-white px-8 py-4 font-bold text-blue-700 shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+            >
+              Contact Our Team
+              <ArrowRight size={18} />
+            </Link>
+          </motion.div>
+        </section>
+
       </main>
     </PageWrapper>
   );

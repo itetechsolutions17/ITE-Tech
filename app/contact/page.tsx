@@ -2,17 +2,47 @@ import type { Metadata } from "next";
 import ContactClient from "./ContactClient";
 
 export const metadata: Metadata = {
-  title: "Contact Us",
+  title: "Contact ITE Tech Solutions | IT & Software Development Services",
+
   description:
-    "Contact ITE Tech Solutions for custom software development, website design, mobile apps, internship inquiries, or engineering project guidance. Book a free consultation today.",
+    "Get in touch with ITE Tech Solutions for website development, custom software, mobile applications, AI automation, cybersecurity, cloud solutions, IT support and engineering project development. Discuss your requirements with our team.",
+
   alternates: {
-    canonical: "/contact",
+    canonical: "https://itetechsolutions.com/contact",
   },
+
   openGraph: {
-    title: "Contact Us | ITE Tech Solutions",
+    title: "Contact ITE Tech Solutions | Let's Build Together",
     description:
-      "Get in touch with ITE Tech Solutions to discuss your project requirements or book a free 30-minute strategy session.",
+      "Connect with ITE Tech Solutions for professional IT services, software development, web applications, AI solutions and engineering project development.",
     url: "https://itetechsolutions.com/contact",
+    siteName: "ITE Tech Solutions",
+    type: "website",
+    images: [
+      {
+        url: "https://itetechsolutions.com/projects/logo-light.png",
+        width: 512,
+        height: 512,
+        alt: "ITE Tech Solutions Logo",
+      },
+    ],
+  },
+
+  twitter: {
+    card: "summary",
+    title: "Contact ITE Tech Solutions",
+    description:
+      "Discuss your IT, software development and engineering project requirements with ITE Tech Solutions.",
+    images: ["https://itetechsolutions.com/projects/logo-light.png"],
+  },
+
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+    },
   },
 };
 
